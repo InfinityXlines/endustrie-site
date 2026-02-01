@@ -1,0 +1,908 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENDUSTRIE | Official Site</title>
+    <meta name="description" content="Endustrie - 20+ years of Rock & Rap from the Gulf Coast of Florida. Music, merch, and more from Curtis Couch.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* ===== RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --bg-dark: #0a0a0a;
+            --bg-card: #111111;
+            --bg-card-hover: #1a1a1a;
+            --accent: #e63946;
+            --accent-glow: rgba(230, 57, 70, 0.3);
+            --text-primary: #f1f1f1;
+            --text-secondary: #888888;
+            --text-muted: #555555;
+            --border: #222222;
+            --gradient-fire: linear-gradient(135deg, #e63946, #ff6b35);
+            --gradient-dark: linear-gradient(180deg, rgba(0,0,0,0) 0%, rgba(0,0,0,0.95) 100%);
+        }
+
+        html { scroll-behavior: smooth; }
+        
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            background: var(--bg-dark);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(10, 10, 10, 0.85);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.3s ease;
+        }
+
+        nav.scrolled {
+            padding: 0.8rem 2rem;
+            background: rgba(10, 10, 10, 0.95);
+        }
+
+        .nav-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.8rem;
+            letter-spacing: 6px;
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .nav-logo:hover { color: var(--accent); }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover { color: var(--text-primary); }
+        .nav-links a:hover::after { width: 100%; }
+
+        .nav-hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            padding: 5px;
+        }
+
+        .nav-hamburger span {
+            width: 25px;
+            height: 2px;
+            background: var(--text-primary);
+            transition: all 0.3s;
+        }
+
+        /* ===== HERO ===== */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            background: url('https://endustrie.com/wp-content/uploads/2021/12/0002170022_100-copy.jpg') center/cover no-repeat;
+            filter: brightness(0.3) saturate(0.8);
+            transform: scale(1.1);
+            animation: heroZoom 20s ease-in-out infinite alternate;
+        }
+
+        @keyframes heroZoom {
+            0% { transform: scale(1.1); }
+            100% { transform: scale(1.2); }
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.3) 0%, rgba(0,0,0,0.8) 100%);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .hero-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(4rem, 15vw, 12rem);
+            letter-spacing: 15px;
+            line-height: 0.9;
+            margin-bottom: 1rem;
+            background: linear-gradient(180deg, #ffffff 0%, #888888 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(0.9rem, 2vw, 1.1rem);
+            letter-spacing: 8px;
+            text-transform: uppercase;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1.2s ease-out 0.3s both;
+        }
+
+        .hero-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0 auto 2.5rem;
+            animation: fadeInUp 1.2s ease-out 0.5s both;
+        }
+
+        .hero-cta {
+            display: inline-flex;
+            gap: 1rem;
+            animation: fadeInUp 1.2s ease-out 0.7s both;
+        }
+
+        .btn {
+            padding: 14px 36px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+        }
+
+        .btn-primary:hover {
+            background: #ff4757;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px var(--accent-glow);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+            transform: translateY(-2px);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator span {
+            display: block;
+            width: 20px;
+            height: 20px;
+            border-right: 2px solid var(--text-muted);
+            border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg);
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateX(-50%) translateY(0); }
+            50% { transform: translateX(-50%) translateY(10px); }
+        }
+
+        /* ===== SECTIONS ===== */
+        section {
+            padding: 6rem 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-label {
+            font-size: 0.75rem;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--accent);
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .section-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .section-line {
+            width: 40px;
+            height: 3px;
+            background: var(--accent);
+            margin: 0 auto;
+        }
+
+        /* ===== ABOUT ===== */
+        .about {
+            background: linear-gradient(180deg, var(--bg-dark) 0%, #0d0d0d 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-image {
+            position: relative;
+        }
+
+        .about-image img {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            filter: grayscale(30%);
+            transition: filter 0.5s;
+        }
+
+        .about-image:hover img { filter: grayscale(0%); }
+
+        .about-image::before {
+            content: '';
+            position: absolute;
+            top: -15px;
+            left: -15px;
+            width: 100%;
+            height: 100%;
+            border: 2px solid var(--accent);
+            z-index: -1;
+            transition: all 0.4s;
+        }
+
+        .about-image:hover::before {
+            top: -10px;
+            left: -10px;
+        }
+
+        .about-text h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2rem;
+            letter-spacing: 3px;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            line-height: 1.8;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 3rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border);
+        }
+
+        .stat-number {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            color: var(--accent);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            margin-top: 0.3rem;
+        }
+
+        /* ===== MUSIC ===== */
+        .music {
+            background: var(--bg-dark);
+        }
+
+        .music-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .album-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            overflow: hidden;
+            transition: all 0.4s ease;
+            position: relative;
+        }
+
+        .album-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5), 0 0 30px var(--accent-glow);
+        }
+
+        .album-art {
+            width: 100%;
+            aspect-ratio: 1;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.5s;
+        }
+
+        .album-card:hover .album-art {
+            transform: scale(1.05);
+        }
+
+        .album-art-wrapper {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .album-play-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .album-card:hover .album-play-overlay {
+            opacity: 1;
+        }
+
+        .play-icon {
+            width: 60px;
+            height: 60px;
+            border: 2px solid white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .play-icon::after {
+            content: '';
+            display: block;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            border-width: 10px 0 10px 18px;
+            border-color: transparent transparent transparent white;
+            margin-left: 4px;
+        }
+
+        .play-icon:hover {
+            background: var(--accent);
+            border-color: var(--accent);
+            transform: scale(1.1);
+        }
+
+        .album-info {
+            padding: 1.5rem;
+        }
+
+        .album-title {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.4rem;
+            letter-spacing: 2px;
+            margin-bottom: 0.3rem;
+        }
+
+        .album-year {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        .album-desc {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            margin-top: 0.8rem;
+            line-height: 1.6;
+        }
+
+        /* ===== FEATURED TRACK ===== */
+        .featured {
+            background: #0d0d0d;
+            padding: 5rem 2rem;
+        }
+
+        .featured-inner {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .bandcamp-embed {
+            margin: 2rem auto 0;
+            max-width: 700px;
+        }
+
+        /* ===== MERCH ===== */
+        .merch {
+            background: var(--bg-dark);
+            text-align: center;
+        }
+
+        .merch-banner {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            padding: 4rem 2rem;
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .merch-banner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--gradient-fire);
+        }
+
+        .merch-banner h3 {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 2.5rem;
+            letter-spacing: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .merch-banner p {
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+            font-size: 1rem;
+        }
+
+        /* ===== CONNECT ===== */
+        .connect {
+            background: #0d0d0d;
+        }
+
+        .social-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .social-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.8rem;
+            padding: 1.2rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent);
+            color: var(--text-primary);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .social-link svg {
+            width: 20px;
+            height: 20px;
+            fill: currentColor;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border);
+            background: var(--bg-dark);
+        }
+
+        .footer-logo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.5rem;
+            letter-spacing: 8px;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+        }
+
+        .footer-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        /* ===== ANIMATIONS ===== */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 768px) {
+            .nav-links { display: none; }
+            .nav-hamburger { display: flex; }
+            
+            .nav-links.open {
+                display: flex;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: rgba(10, 10, 10, 0.98);
+                padding: 2rem;
+                gap: 1.5rem;
+                border-bottom: 1px solid var(--border);
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .about-stats {
+                gap: 2rem;
+            }
+
+            .hero-cta {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            section { padding: 4rem 1.5rem; }
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-dark); }
+        ::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav id="navbar">
+        <a href="#" class="nav-logo">ENDUSTRIE</a>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#music">Music</a></li>
+            <li><a href="#listen">Listen</a></li>
+            <li><a href="#merch">Merch</a></li>
+            <li><a href="#connect">Connect</a></li>
+        </ul>
+        <div class="nav-hamburger" id="hamburger" onclick="toggleNav()">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">ENDUSTRIE</h1>
+            <div class="hero-divider"></div>
+            <p class="hero-subtitle">Rock · Rap · Gulf Coast</p>
+            <div class="hero-cta">
+                <a href="#music" class="btn btn-primary">Explore Music</a>
+                <a href="#listen" class="btn btn-outline">Listen Now</a>
+            </div>
+        </div>
+        <div class="scroll-indicator">
+            <span></span>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-image fade-in">
+                    <img src="https://endustrie.com/wp-content/uploads/2022/05/doug-prez-copy.jpg" alt="Endustrie">
+                </div>
+                <div class="about-text fade-in">
+                    <div class="section-label">The Story</div>
+                    <h3>WHERE ROCK MEETS RAP ON THE GULF COAST</h3>
+                    <p>With over 20 years of music experience, Curtis Couch has tapped into just about every genre of Rock and Rap the Gulf Coast of Florida has to offer.</p>
+                    <p>His unique style of recording has enabled him to mentally visualize and piece together musicians of his choice to create mash-ups that are out of this world. From the raw energy of rock to the rhythm of rap, Endustrie breaks the boundaries between genres.</p>
+                    <p>Based in Navarre, Florida, Endustrie represents the underground sound of the Emerald Coast — authentic, relentless, and impossible to put in a box.</p>
+                    <div class="about-stats">
+                        <div>
+                            <div class="stat-number">20+</div>
+                            <div class="stat-label">Years of Music</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">4</div>
+                            <div class="stat-label">Projects</div>
+                        </div>
+                        <div>
+                            <div class="stat-number">∞</div>
+                            <div class="stat-label">Genres Crushed</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Music / Discography -->
+    <section class="music" id="music">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Discography</div>
+                <h2 class="section-title">THE CATALOG</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="music-grid">
+                <div class="album-card fade-in">
+                    <div class="album-art-wrapper">
+                        <img class="album-art" src="https://endustrie.com/wp-content/uploads/2022/05/sinners-son-2-2.jpg" alt="Sinner's Son">
+                        <a href="https://endustrie1.bandcamp.com/" target="_blank" class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </a>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">SINNER'S SON</h3>
+                        <div class="album-year">Latest Release</div>
+                        <p class="album-desc">The evolution of Endustrie's sound — raw, refined, and relentless.</p>
+                    </div>
+                </div>
+
+                <div class="album-card fade-in">
+                    <div class="album-art-wrapper">
+                        <img class="album-art" src="https://endustrie.com/wp-content/uploads/2022/05/final-album-upload.jpg" alt="The Anxiety Remixes">
+                        <a href="https://endustrie1.bandcamp.com/album/the-anxiety-remixes" target="_blank" class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </a>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">THE ANXIETY REMIXES</h3>
+                        <div class="album-year">Remix Project</div>
+                        <p class="album-desc">Classic tracks reimagined — twisted, flipped, and brought back to life.</p>
+                    </div>
+                </div>
+
+                <div class="album-card fade-in">
+                    <div class="album-art-wrapper">
+                        <img class="album-art" src="https://f4.bcbits.com/img/a3268651414_16.jpg" alt="The Victory Project">
+                        <a href="https://endustrie1.bandcamp.com/album/the-victory-project" target="_blank" class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </a>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">THE VICTORY PROJECT</h3>
+                        <div class="album-year">2014 · Collaborative</div>
+                        <p class="album-desc">A powerhouse collaboration featuring Victory, Matt Moore, Mike Bethea, and more Gulf Coast talent.</p>
+                    </div>
+                </div>
+
+                <div class="album-card fade-in">
+                    <div class="album-art-wrapper">
+                        <img class="album-art" src="https://f4.bcbits.com/img/a0665249774_16.jpg" alt="The Still Pending Project">
+                        <a href="https://endustrie1.bandcamp.com/album/the-still-pending-project" target="_blank" class="album-play-overlay">
+                            <div class="play-icon"></div>
+                        </a>
+                    </div>
+                    <div class="album-info">
+                        <h3 class="album-title">THE STILL PENDING PROJECT</h3>
+                        <div class="album-year">2014 · Remastered Classics</div>
+                        <p class="album-desc">Songs from 2002-2004, remastered and brought up to modern sonic standards. For the day-one fans.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured / Listen -->
+    <section class="featured" id="listen">
+        <div class="featured-inner fade-in">
+            <div class="section-label">Now Playing</div>
+            <h2 class="section-title">LISTEN</h2>
+            <div class="section-line" style="margin-bottom: 2rem;"></div>
+            <div class="bandcamp-embed">
+                <iframe style="border: 0; width: 100%; height: 472px;" src="https://bandcamp.com/EmbeddedPlayer/album=665249774/size=large/bgcol=0a0a0a/linkcol=e63946/artwork=small/transparent=true/" seamless>
+                    <a href="https://endustrie1.bandcamp.com/album/the-still-pending-project">The Still Pending Project by Endustrie</a>
+                </iframe>
+            </div>
+            <div style="margin-top: 2rem;">
+                <a href="https://open.spotify.com/artist/6OuUupnDVZRFlPkTLsNyuq" target="_blank" class="btn btn-outline" style="margin-right: 1rem;">Spotify</a>
+                <a href="https://endustrie1.bandcamp.com/" target="_blank" class="btn btn-outline" style="margin-right: 1rem;">Bandcamp</a>
+                <a href="https://soundcloud.com/endustrie" target="_blank" class="btn btn-outline">SoundCloud</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Merch -->
+    <section class="merch" id="merch">
+        <div class="container">
+            <div class="merch-banner fade-in">
+                <div class="section-label">Official Gear</div>
+                <h3>REP THE BRAND</h3>
+                <p>Custom Endustrie merch — hoodies, tees, and more. Made for the real ones.</p>
+                <a href="https://www.teepublic.com/user/endustrie" target="_blank" class="btn btn-primary">Shop Merch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Connect -->
+    <section class="connect" id="connect">
+        <div class="container">
+            <div class="section-header fade-in">
+                <div class="section-label">Stay Connected</div>
+                <h2 class="section-title">FOLLOW THE MOVEMENT</h2>
+                <div class="section-line"></div>
+            </div>
+            <div class="social-grid fade-in">
+                <a href="https://www.instagram.com/endustrie1/" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+                    Instagram
+                </a>
+                <a href="https://www.facebook.com/EndustrieBand" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24"><path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385h-3.047v-3.47h3.047v-2.642c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953h-1.514c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385c5.738-.9 10.126-5.864 10.126-11.854z"/></svg>
+                    Facebook
+                </a>
+                <a href="https://www.youtube.com/user/CEDIS369" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814z"/><polygon fill="#0a0a0a" points="9.545,15.568 15.818,12 9.545,8.432"/></svg>
+                    YouTube
+                </a>
+                <a href="https://soundcloud.com/endustrie" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24"><path d="M11.56 8.87V17h8.76c1.85-.01 2.68-1.29 2.68-2.56 0-1.29-.83-2.55-2.68-2.56-0.18 0-.36.02-.53.05-.15-2.7-2.42-4.86-5.18-4.86-1.07 0-2.07.31-2.91.85-.1.06-.14.17-.14.27zm-1.12-.36V17h.5V8.29c-.17.07-.34.14-.5.22zm-.88.66V17h.5V8.73c-.18.13-.34.27-.5.44zm-.88 1.13V17h.5V9.87c-.18.22-.35.45-.5.73zm-.88 1.67V17h.5v-4.04c-.08.23-.21.57-.35.88-.05.11-.1.22-.15.33zm-.5 1.12V17h.5v-3.17c-.09.32-.17.65-.23 1-.04.2-.07.4-.1.59-.06.38-.12.72-.17.58z"/></svg>
+                    SoundCloud
+                </a>
+                <a href="https://endustrie1.bandcamp.com/" target="_blank" class="social-link">
+                    <svg viewBox="0 0 24 24"><path d="M0 18.75l7.437-13.5H24l-7.438 13.5z"/></svg>
+                    Bandcamp
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-logo">ENDUSTRIE</div>
+        <p class="footer-text">© 2026 Endustrie. All rights reserved. Navarre, FL.</p>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            nav.classList.toggle('scrolled', window.scrollY > 50);
+        });
+
+        // Mobile nav toggle
+        function toggleNav() {
+            document.getElementById('navLinks').classList.toggle('open');
+        }
+
+        // Close mobile nav on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('navLinks').classList.remove('open');
+            });
+        });
+
+        // Scroll-triggered fade-in animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+        document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
